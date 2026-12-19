@@ -244,3 +244,5 @@ html{overflow-x:clip}
 body{overflow-x:visible}
 header{position:sticky;top:0;z-index:90}
 #homeBtn{display:none}
+#topBtn{opacity:.28;border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.55)}
+#topBtn:active{opacity:.9}
