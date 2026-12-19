@@ -77,3 +77,5 @@ footer img{width:90px;border-radius:12px}
 .face .cardbottom{margin-top:auto;align-items:flex-end}
 .face .qrbox{font-size:8px;letter-spacing:1.5px}
 .face .qrbox img{width:clamp(48px,13vw,60px);height:clamp(48px,13vw,60px);margin:0 auto 3px}
+
+.face{background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.55)),url('assets/card-smoke-bg.webp') center/cover no-repeat,#05070d}
