@@ -60,7 +60,4 @@ document.getElementById('sendBtn').onclick=()=>{
 };
 
 
-// Flip card: front stays front on the back face
-const flip=document.getElementById('flipCard');
-flip.addEventListener('click',()=>flip.classList.toggle('flipped'));
-flip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip.classList.toggle('flipped');}});
+// Card spins via CSS; hover/touch-hold pauses it so the QR stays scannable.
