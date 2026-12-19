@@ -196,3 +196,19 @@ if(resetBtn) resetBtn.addEventListener('click',()=>{velX=0;velY=0;rotX=0;rotY=Ma
   $('clearDemo').onclick=()=>{ledger=[];try{localStorage.removeItem('blackDollarLedger');}catch(_){}render();};
   render();
 })();
+
+// Death benefit beneficiary — local record
+(function(){
+  const $=id=>document.getElementById(id);
+  if(!$('benName')) return;
+  try{const b=JSON.parse(localStorage.getItem('blackDollarBeneficiary')||'{}');
+    if(b.name)$('benName').value=b.name; if(b.rel)$('benRel').value=b.rel; if(b.share)$('benShare').value=b.share;
+    if(b.name)$('benMsg').textContent='Beneficiary on this device: '+b.name+' ('+(b.share||100)+'%).';
+  }catch(_){}
+  $('saveBen').addEventListener('click',()=>{
+    const b={name:$('benName').value.trim(),rel:$('benRel').value.trim(),share:Math.min(100,Math.max(1,+$('benShare').value||100))};
+    if(!b.name){$('benMsg').textContent='Enter beneficiary name.';return;}
+    localStorage.setItem('blackDollarBeneficiary',JSON.stringify(b));
+    $('benMsg').textContent='Beneficiary saved on this device: '+b.name+' ('+b.share+'%). Official designation completes with the licensed carrier.';
+  });
+})();
