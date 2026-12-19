@@ -60,97 +60,80 @@ document.getElementById('sendBtn').onclick=()=>{
 };
 
 
-// Card: drag moves whole card around its section, quick horizontal flick
-// free-spins with momentum, tap stops + flips, double-tap/button resets.
+
+// Card: stable like Cash App. Stays centered; finger drags corners to tilt
+// in 3D (rotateX/rotateY following the finger), springs back smooth on
+// release. Quick flick = one controlled spin, then settles front readable.
 const flip=document.getElementById('flipCard');
 const flipInner=document.getElementById('flipInner');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let angle=0, spinning=!reduced, dragging=false, momentum=0, snapAnim=null;
-let tx=0, ty=0, startX=0, startY=0, startTx=0, startTy=0, startT=0;
-let moved=false, suppressClick=false, samples=[], lastTap=0;
-function render(){ flipInner.style.transform='rotateY('+angle+'deg)'; }
-function renderPos(){ flip.style.setProperty('--tx',tx+'px'); flip.style.setProperty('--ty',ty+'px'); }
-function clampPos(){
-  const sec=document.getElementById('card');
-  const maxX=Math.max(0,(sec.clientWidth-flip.offsetWidth)/2+40);
-  tx=Math.max(-maxX,Math.min(maxX,tx));
-  ty=Math.max(-60,Math.min(140,ty));
+let rotX=0, rotY=0, velX=0, velY=0, dragging=false, moved=false;
+let startX=0,startY=0,startT=0,lastX=0,lastT=0,flickVel=0,suppressClick=false;
+function render(){
+  flipInner.style.transform='rotateX('+rotX.toFixed(2)+'deg) rotateY('+rotY.toFixed(2)+'deg)';
+  flip.style.setProperty('--mx',(50+rotY*1.6)+'%');
+  flip.style.setProperty('--my',(50-rotX*1.6)+'%');
 }
-function snapTo(target,dur){
-  cancelAnimationFrame(snapAnim);
-  const from=angle, t0=performance.now();
-  const step=t=>{
-    const p=Math.min(1,(t-t0)/(dur||650)), e=1-Math.pow(1-p,3);
-    angle=from+(target-from)*e; render();
-    if(p<1) snapAnim=requestAnimationFrame(step);
-  };
-  snapAnim=requestAnimationFrame(step);
-}
-function nearestFace(a){ return Math.round(a/180)*180; }
-function resetCard(){
-  flip.classList.add('resetting'); tx=0; ty=0; renderPos();
-  setTimeout(()=>flip.classList.remove('resetting'),480);
-}
-document.getElementById('resetCard').addEventListener('click',resetCard);
 let prevT=performance.now();
 function loop(t){
-  const dt=Math.min(50,t-prevT); prevT=t;
-  if(spinning && !dragging){ angle+=40*dt/1000; render(); }
-  else if(momentum && !dragging){
-    angle+=momentum*dt; momentum*=Math.pow(0.965,dt/16.7); render();
-    if(Math.abs(momentum)<0.015){ momentum=0; snapTo(nearestFace(angle),550); }
+  const dt=Math.min(32,t-prevT); prevT=t;
+  if(!dragging && !reduced){
+    // Spring back to flat front (nearest full turn), well damped = stable.
+    const targetY=Math.round(rotY/360)*360;
+    velY+=(-(rotY-targetY)*0.00012 - velY*0.012)*dt;
+    velX+=(-rotX*0.00012 - velX*0.012)*dt;
+    rotY+=velY*dt; rotX+=velX*dt;
+    if(Math.abs(rotY-targetY)<0.05 && Math.abs(velY)<0.001){rotY=targetY;velY=0;}
+    if(Math.abs(rotX)<0.05 && Math.abs(velX)<0.001){rotX=0;velX=0;}
+    render();
   }
   requestAnimationFrame(loop);
 }
-requestAnimationFrame(loop); render(); renderPos();
-function toggleCardSpin(){
-  if(spinning){ spinning=false; momentum=0; snapTo(nearestFace(angle+180),900); }
-  else { cancelAnimationFrame(snapAnim); spinning=true; }
+requestAnimationFrame(loop); render();
+function tiltTo(e){
+  const r=flip.getBoundingClientRect();
+  const nx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width)*2-1));
+  const ny=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height)*2-1));
+  // Corner follows finger: right side toward viewer-right, etc.
+  const targetY=nx*24, targetX=-ny*17;
+  rotY+=(targetY-rotY)*0.35;
+  rotX+=(targetX-rotX)*0.35;
+  render();
 }
 flip.addEventListener('pointerdown',e=>{
-  dragging=true; moved=false; momentum=0;
-  cancelAnimationFrame(snapAnim);
-  flip.classList.remove('resetting');
-  startX=e.clientX; startY=e.clientY; startTx=tx; startTy=ty; startT=performance.now();
-  samples=[{x:e.clientX,y:e.clientY,t:startT}];
-  try{ flip.setPointerCapture(e.pointerId); }catch(_){}
+  dragging=true; moved=false; velX=0; velY=0; flickVel=0;
+  startX=lastX=e.clientX; startY=e.clientY; startT=lastT=performance.now();
+  try{flip.setPointerCapture(e.pointerId);}catch(_){}
+  tiltTo(e);
 });
 flip.addEventListener('pointermove',e=>{
   if(!dragging) return;
-  const dx=e.clientX-startX, dy=e.clientY-startY, now=performance.now();
-  if(Math.hypot(dx,dy)>5) moved=true;
-  if(moved){
-    tx=startTx+dx; ty=startTy+dy; clampPos(); renderPos();
-    samples.push({x:e.clientX,y:e.clientY,t:now});
-    samples=samples.filter(p=>now-p.t<=120);
-  }
+  const now=performance.now(), dt=Math.max(1,now-lastT);
+  flickVel=(e.clientX-lastX)/dt; // px/ms
+  lastX=e.clientX; lastT=now;
+  if(Math.hypot(e.clientX-startX,e.clientY-startY)>6) moved=true;
+  tiltTo(e);
 });
 function endDrag(e){
-  if(!dragging) return; dragging=false;
-  suppressClick=true;
-  if(moved){
-    const now=performance.now(), first=samples[0]||{x:startX,y:startY,t:startT};
-    const span=Math.max(1,now-first.t);
-    const vx=(e.clientX-first.x)/span, vy=(e.clientY-first.y)/span; // px/ms
-    const quick=now-startT<350;
-    // Quick sideways flick = free spin with momentum, not a move.
-    if(quick && Math.abs(vx)>0.45 && Math.abs(vx)>Math.abs(vy)*1.4){
-      spinning=false;
-      momentum=Math.max(-2.4,Math.min(2.4,vx*1.15));
-      if(Math.abs(momentum)<0.55) momentum=0.55*Math.sign(vx);
-    }
-    // Otherwise it was a drag: card stays where it was moved.
-  }else{
-    const now=Date.now();
-    if(now-lastTap<350){ lastTap=0; resetCard(); }
-    else { lastTap=now; toggleCardSpin(); }
+  if(!dragging) return; dragging=false; suppressClick=true;
+  const quick=performance.now()-startT<400;
+  if(moved && quick && Math.abs(flickVel)>0.55){
+    // Controlled spin: capped velocity, spring settles it front.
+    velY=Math.max(-1.15,Math.min(1.15,flickVel*0.85));
+    velX=0;
+  }else if(!moved){
+    // Tap: one gentle flip, settles front.
+    velY=0.9; velX=0;
   }
+  // Otherwise spring in loop returns it flat and centered.
 }
 flip.addEventListener('pointerup',endDrag);
 flip.addEventListener('pointercancel',()=>{dragging=false;});
-flip.addEventListener('dblclick',e=>{e.preventDefault();resetCard();});
-flip.addEventListener('click',e=>{ if(suppressClick){suppressClick=false;e.preventDefault();} });
+flip.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.preventDefault();}});
 flip.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCardSpin();}
-  if(e.key==='0'||e.key==='Home'){e.preventDefault();resetCard();}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();velY=0.9;}
+  if(e.key==='ArrowLeft'){e.preventDefault();velY=-0.9;}
+  if(e.key==='ArrowRight'){e.preventDefault();velY=0.9;}
 });
+const resetBtn=document.getElementById('resetCard');
+if(resetBtn) resetBtn.addEventListener('click',()=>{velX=0;velY=0;rotX=0;rotY=Math.round(rotY/360)*360;render();});
