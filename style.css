@@ -136,3 +136,8 @@ footer img{width:90px;border-radius:12px}
 .flip-wrap .flip-inner{transition:none!important;will-change:transform}
 .flip-wrap img,.flip-wrap video{pointer-events:none;-webkit-user-drag:none}
 @media (prefers-reduced-motion:reduce){.flip-wrap{animation:none!important}}
+
+/* Movable card: drag position, flick spin, tap flip, reset center */
+.flip-wrap{touch-action:none;transform:translate(var(--tx,0px),var(--ty,0px));will-change:transform}
+.flip-wrap.resetting{transition:transform .45s cubic-bezier(.35,.1,.2,1)}
+#card{overflow:visible}
