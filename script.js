@@ -156,7 +156,7 @@ if(resetBtn) resetBtn.addEventListener('click',()=>{velX=0;velY=0;rotX=0;rotY=Ma
     return location.origin+location.pathname+'?ref='+encodeURIComponent(h)+'#donor';
   }
   function render(){
-    const name=($('donorName').value.trim()||'YOUR NAME').toUpperCase();
+    const name=($('donorName').value.trim()||'Your Name');
     const h=cleanHandle($('donorHandle').value);
     $('donorCardName').textContent=name;
     $('donorCardHandle').textContent='@'+h;
