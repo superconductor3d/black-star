@@ -156,3 +156,9 @@ footer img{width:90px;border-radius:12px}
 #donor .plate .btns{margin-bottom:0}
 #demoLedger{padding-left:20px}
 @media(max-width:560px){#donor .btn{width:100%;text-align:center}}
+
+/* Mobile: blueprint background more visible, text stays readable */
+@media(max-width:699px){
+body::before{background:rgba(5,18,40,.38)}
+section{background:rgba(7,24,52,.68)}
+}
