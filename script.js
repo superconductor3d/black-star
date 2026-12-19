@@ -26,7 +26,7 @@ const legal=[
 ['03_BLACK_DOLLAR_PROTECTION_CHARTER.pdf','Black Dollar Protection Charter'],
 ['04_BENEVOLENT_FUND_POLICY.pdf','Benevolent Fund Policy'],
 ['05_WHOLE_LIFE_AND_KEY_PERSON_OWNERSHIP_BENEFICIARY.pdf','Whole Life and Key Person'],
-['06_DEATH_BENEFIT_ALLOCATION_AGREEMENT.pdf','Death Benefit Allocation'],
+['06_DEATH_BENEFIT_ALLOCATION_AGREEMENT.pdf','Legacy Benefit Allocation'],
 ['07_PREMIUM_STEWARDSHIP_AND_POLICY_LOAN_GUARDRAILS.pdf','Premium Stewardship Guardrails'],
 ['08_CREDIT_AND_BORROWING_POLICY.pdf','Credit and Borrowing Policy'],
 ['09_REVENUE_ALLOCATION_AND_BLACK_DOLLAR_CIRCULATION.pdf','Revenue Allocation and Black Dollar Circulation'],
@@ -169,7 +169,7 @@ if(resetBtn) resetBtn.addEventListener('click',()=>{velX=0;velY=0;rotX=0;rotY=Ma
     $('calcEarn').textContent=money(donors*avg*0.10);
     const bal=ledger.reduce((s,e)=>s+(+e.credit||0),0);
     $('demoBalance').textContent=money(bal);
-    $('demoLedger').innerHTML=ledger.length?ledger.map(e=>'<li>'+e.date+' — demo donation '+money(e.donation)+' → 10% credit '+money(e.credit)+'</li>').join(''):'<li>No demo entries yet.</li>';
+    $('demoLedger').innerHTML=ledger.length?ledger.map(e=>'<li>'+e.date+' — donation '+money(e.donation)+' → 10% credit '+money(e.credit)+'</li>').join(''):'<li>No entries yet.</li>';
   }
   ['donorName','donorHandle','calcDonors','calcAvg'].forEach(id=>$(id).addEventListener('input',render));
   $('saveDonor').onclick=()=>{

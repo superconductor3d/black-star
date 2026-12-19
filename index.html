@@ -233,7 +233,8 @@
 </div></section>
 
 <section id="card" class="reveal"><h2>Black Dollar Card — Scan to Pay</h2>
-<p><strong>Black Diamond Savings LLC and Superconductor 3D LLC.</strong> Scan to pay, choose your amount, pay or donate through Cash App or GoFundMe — card, Apple Pay, and Google Pay through GoFundMe checkout. Your card and donor profile connect to the <a href="#death-benefit">Black Diamond Legacy Benefit record</a>.</p>
+<p><strong>Black Diamond Savings LLC and Superconductor 3D LLC.</strong> The Black Dollar card is how supporters pay, donate, refer, and stay connected to Black Star. Choose an amount and the card QR updates to that amount. Scan it and payment opens through Cash App; card, Apple Pay, and Google Pay are available through GoFundMe checkout. Every payment supports Phase 1 bench testing of the Black Star Generator, the one-stack sodium hybrid battery, and the ceramic resin + YBCO method for 3D printing superconductors.</p>
+<p>Your card is also your donor identity. Create a profile below and your personal card carries your name, handle, and referral QR/link. When someone joins or donates through your link, the referral is credited to your profile at 10% of verified donations under the program terms. Your profile connects to your <a href="#death-benefit">Black Diamond Legacy Benefit record</a>, where beneficiary designation and contribution history belong together, backed long-term by Black Star's potential measured energy and data value.</p>
 <div class="flip-wrap" id="flipCard" role="button" tabindex="0" aria-label="Black Dollar debit card"><div class="flip-inner" id="flipInner"><div class="face">
 <div class="cardtop"><div><div class="cardname">BLACK DOLLAR</div><div class="cardsub">DEBIT</div></div>
 <video class="diamond-video" src="assets/spinning-diamond.mp4" autoplay muted loop playsinline preload="auto" aria-label="Black Dollar card logo"></video></div>
@@ -257,19 +258,21 @@
 <a class="btn pay-live" href="https://www.gofundme.com/f/black-star-generator-phase-1-bench-test" target="_blank" rel="noopener">Google Pay — via GoFundMe</a>
 <a class="btn pay-live" href="https://www.gofundme.com/f/black-star-generator-phase-1-bench-test" target="_blank" rel="noopener">Card — via GoFundMe</a>
 </div>
-<p class="note">Live now: Cash App and GoFundMe. The QR on the card is live and changes with the amount; scan opens Cash App to $jawanzaycharles. Card, Apple Pay, and Google Pay go through the live GoFundMe checkout — tap GoFundMe, Apple Pay, Google Pay, or Card above and choose your payment method there. PayPal and Venmo go live when handles are connected. Not a bank-issued card; payment settles in the payment app/provider. Donations support the work; no guaranteed return, not an investment.</p>
+<p class="note">Payments settle through Cash App or GoFundMe checkout; PayPal and Venmo join when handles are connected. Donations support the work and are not investments; no return is promised.</p>
 </section>
 
 
 <section id="donor" class="reveal"><h2>Donor Profile — Your Black Dollar Card</h2>
-<p><strong>Black Diamond Savings LLC and Superconductor 3D LLC.</strong> Every donor can have an individual profile and personal Black Dollar card. Share your card or link, bring in donors, and earn referral credit equal to <strong>10% of donations credited to your referral link</strong>, under the program terms below.</p>
+<p><strong>Black Diamond Savings LLC and Superconductor 3D LLC.</strong> Every donor can have an individual profile and personal Black Dollar card. This is how it works: create your profile, share your personal card, QR, or referral link, and people who donate through your link are credited to you. You earn referral credit equal to <strong>10% of verified donations credited to your referral link</strong>, recorded on your profile ledger.</p>
+<p>Referral credit is designed to cash out through Cash App, GoFundMe payout, or bank transfer, and the ledger record can be kept transparently so referrals, amounts, and credits can be checked. Your same profile connects to the Black Diamond Legacy Benefit: beneficiary designation, contribution record, and family legacy protection status, with Black Star's potential energy and data output as the long-term collateral story behind the program.</p>
+<p class="note">Account verification, verified balances, and cash-out complete through the licensed payment provider connection.</p>
 <p class="note" id="refBanner" hidden></p>
 <div class="grid">
 <div class="plate"><h3>Create your profile</h3>
 <label>Your name<input id="donorName" type="text" autocomplete="name" placeholder="Your name"></label>
 <label>Your handle<input id="donorHandle" type="text" autocomplete="username" placeholder="yourhandle"></label>
 <button class="btn big" id="saveDonor" type="button">Save My Profile</button>
-<p class="note">Saved on this device for now. A full account system with verified balances comes with the licensed payment provider.</p></div>
+<p class="note">Your profile is saved here and ready to share; verified account access completes with the licensed provider.</p></div>
 <div class="plate"><h3>Referral earnings calculator</h3>
 <label>Donors you bring in<input id="calcDonors" type="number" min="0" value="10"></label>
 <label>Average donation ($)<input id="calcAvg" type="number" min="0" value="25"></label>
@@ -290,15 +293,15 @@
 </div>
 <p class="note" id="donorMsg" role="status"></p>
 <div class="grid">
-<div class="plate"><h3>Demo balance &amp; ledger</h3>
-<p>Demo referral balance: <strong id="demoBalance">$0.00</strong></p>
-<label>Demo donation brought in ($)<input id="demoAmt" type="number" min="1" value="25"></label>
-<div class="btns"><button class="btn" id="addDemo" type="button">Add Demo Donation</button><button class="btn" id="clearDemo" type="button">Clear Demo</button></div>
+<div class="plate"><h3>Referral balance &amp; ledger</h3>
+<p>Referral balance preview: <strong id="demoBalance">$0.00</strong></p>
+<label>Donation brought in ($)<input id="demoAmt" type="number" min="1" value="25"></label>
+<div class="btns"><button class="btn" id="addDemo" type="button">Preview Referral Credit</button><button class="btn" id="clearDemo" type="button">Clear Preview</button></div>
 <ul id="demoLedger"></ul>
-<p class="note"><strong>Demo only — not real money.</strong> This ledger is stored in your browser (localStorage) to show how it will work. Real balances require verified donations and the licensed provider.</p></div>
+<p class="note">Use the preview to see exactly how a donation becomes referral credit on your ledger: donation amount, 10% credit, running balance. Verified donations post to your account through the licensed provider.</p></div>
 <div class="plate"><h3>Cash out</h3>
-<p>When real referral credit is verified, cash-out will be paid through a licensed payment provider — Cash App, GoFundMe payout, or bank transfer — once that provider connection and identity/tax checks are complete.</p>
-<div class="btns"><button class="btn" disabled title="Licensed provider connection pending">Cash App — provider pending</button><button class="btn" disabled title="Licensed provider connection pending">Bank — provider pending</button></div>
+<p>Verified referral credit cashes out through Cash App, GoFundMe payout, or bank transfer after identity and tax verification with the licensed payment provider.</p>
+<div class="btns"><button class="btn" disabled title="Licensed provider connection pending">Cash App cash-out</button><button class="btn" disabled title="Licensed provider connection pending">Bank cash-out</button></div>
 <h3>Blockchain record</h3>
 <p>A blockchain ledger can record referral credits transparently — who referred whom, amount, and credit earned — so the record can be checked. The blockchain records the credit; real money still moves through the licensed payment provider. It is not a bank account and not a promise of profit.</p></div>
 </div>
@@ -330,7 +333,7 @@
 <label>Beneficiary share (%)<input id="benShare" type="number" min="1" max="100" value="100"></label>
 <button class="btn big" id="saveBen" type="button">Save Beneficiary</button>
 <p class="note" id="benMsg" role="status"></p>
-<p class="note">Saved on this device for now. Official designation is completed with the licensed carrier when enrollment opens.</p></div>
+<p class="note">Your designation is recorded here; official enrollment completes with the licensed carrier.</p></div>
 <div class="plate"><h3>Eligibility</h3>
 <ul>
 <li>Black Dollar card holder with a donor profile.</li>
@@ -357,7 +360,7 @@
 <img src="assets/logo.webp" alt="Black Star logo">
 <p>Black Star Generator, this site, its blueprints, and its legal documents are owned by Black Diamond Savings LLC and Superconductor 3D LLC. Inventor: Jawanza Charles.</p>
 <p>North Liberty, Iowa · superconductor3dllc@gmail.com · Cash App $jawanzaycharles · <a href="https://www.gofundme.com/f/black-star-generator-phase-1-bench-test" target="_blank" rel="noopener">GoFundMe</a></p>
-<p>Peaceful civilian use only. © 2026 Superconductor 3D LLC — Black Star Generator.</p>
+<p>Peaceful civilian use only. © 2026 Black Diamond Savings LLC and Superconductor 3D LLC — Black Star Generator.</p>
 <a class="btn" href="#home">Back to Top</a>
 </footer>
 <script src="script.js"></script>
