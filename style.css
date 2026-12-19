@@ -150,3 +150,9 @@ footer img{width:90px;border-radius:12px}
 .face::after{background:radial-gradient(60% 80% at var(--mx,50%) var(--my,50%),rgba(170,225,255,.22),transparent 62%),linear-gradient(115deg,transparent 30%,rgba(160,220,255,.10) 48%,transparent 62%)}
 #card{overflow:hidden}
 .intro-video{width:100%;aspect-ratio:16/9;border-radius:16px;display:block;background:#000;border:1px solid rgba(255,255,255,.35)}
+
+/* Donor profile: same card design, static personal card */
+.donor-face{position:relative;inset:auto;width:min(560px,100%);aspect-ratio:1.586;margin:22px auto}
+#donor .plate .btns{margin-bottom:0}
+#demoLedger{padding-left:20px}
+@media(max-width:560px){#donor .btn{width:100%;text-align:center}}
