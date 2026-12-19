@@ -213,3 +213,10 @@ nav{max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain;-
 nav.open{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 nav a{min-height:44px;padding:8px 10px;font-size:14px;line-height:1.25}
 }
+
+/* Navigation: exact anchor landing + floating back-to-top */
+section{scroll-margin-top:72px}
+.reveal{transform:none}
+#topBtn{position:fixed;right:14px;bottom:max(16px,env(safe-area-inset-bottom));z-index:80;min-height:52px;padding:12px 20px;border-radius:999px;border:1.5px solid #fff;background:rgba(6,20,44,.94);color:#fff;font-size:16px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+#topBtn.show{opacity:1;pointer-events:auto}
+#topBtn:active{background:#fff;color:#081c3d}

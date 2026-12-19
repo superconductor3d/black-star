@@ -212,3 +212,26 @@ if(resetBtn) resetBtn.addEventListener('click',()=>{velX=0;velY=0;rotX=0;rotY=Ma
     $('benMsg').textContent='Beneficiary saved on this device: '+b.name+' ('+b.share+'%). Official designation completes with the licensed carrier.';
   });
 })();
+
+// Exact section landing under sticky header + back-to-top button
+(function(){
+  const header=document.querySelector('header');
+  const topBtn=document.getElementById('topBtn');
+  function goTo(id){
+    const el=document.getElementById(id);
+    if(!el)return;
+    const y=el.getBoundingClientRect().top+window.scrollY-(header?header.offsetHeight+8:72);
+    window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+    history.replaceState(null,'','#'+id);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const id=a.getAttribute('href').slice(1);
+      if(id&&document.getElementById(id)){e.preventDefault();goTo(id);}
+    });
+  });
+  window.addEventListener('scroll',()=>{
+    if(topBtn)topBtn.classList.toggle('show',window.scrollY>600);
+  },{passive:true});
+  if(topBtn)topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+})();
