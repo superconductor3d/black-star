@@ -206,3 +206,10 @@ figcaption{font-size:15px}
 input,textarea,select{font-size:16px;min-height:48px}
 footer{padding:26px 14px;padding-bottom:max(26px,env(safe-area-inset-bottom))}
 }
+
+/* Mobile menu: compact two-column grid, fits screen, scrolls to bottom */
+@media(max-width:699px){
+nav{max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+nav.open{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+nav a{min-height:44px;padding:8px 10px;font-size:14px;line-height:1.25}
+}
