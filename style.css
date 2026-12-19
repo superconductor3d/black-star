@@ -234,3 +234,6 @@ header{gap:8px}
 #topBtn{left:auto;right:12px;transform:none;min-height:40px;padding:8px 14px;font-size:13px;font-weight:600;opacity:.45;background:rgba(6,20,44,.55);border-color:rgba(255,255,255,.5);box-shadow:none}
 #topBtn:active{opacity:1}
 footer{padding-bottom:70px}
+
+/* Back-to-top: transparent arrow */
+#topBtn{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:transparent;border:1px solid rgba(255,255,255,.35);color:rgba(255,255,255,.75);font-size:20px;opacity:.7;backdrop-filter:none}
