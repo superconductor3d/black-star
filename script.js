@@ -60,4 +60,8 @@ document.getElementById('sendBtn').onclick=()=>{
 };
 
 
-// Card spins via CSS; hover/touch-hold pauses it so the QR stays scannable.
+// Card is still; spins one full turn only when touched/clicked
+let spinDeg=0;const flip=document.getElementById('flipCard');
+function spinCard(){spinDeg+=360;document.getElementById('flipInner').style.transform='rotateY('+spinDeg+'deg)';}
+flip.addEventListener('click',spinCard);
+flip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();spinCard();}});
