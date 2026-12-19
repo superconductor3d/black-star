@@ -111,3 +111,9 @@ footer img{width:90px;border-radius:12px}
 .face .holdername{font-size:clamp(11px,2.8vw,14px)}
 .face .cashtag{font-size:11px}
 .face .qr-chip{font-size:7px}
+/* Continuous slow spin; touch stops and flips, touch again resumes */
+.flip-wrap{cursor:pointer;transform-style:preserve-3d}
+.flip-wrap.spinning{animation:cardspin 9s linear infinite}
+.flip-wrap:not(.spinning){animation:none}
+.flip-inner{transition:transform 1.4s cubic-bezier(.35,.1,.2,1)}
+@media (prefers-reduced-motion:reduce){.flip-wrap.spinning{animation:none}.flip-inner{transition:none}}

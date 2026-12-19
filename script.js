@@ -60,8 +60,17 @@ document.getElementById('sendBtn').onclick=()=>{
 };
 
 
-// Card is still; spins one full turn only when touched/clicked
-let spinDeg=0;const flip=document.getElementById('flipCard');
-function spinCard(){spinDeg+=360;document.getElementById('flipInner').style.transform='rotateY('+spinDeg+'deg)';}
-flip.addEventListener('click',spinCard);
-flip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();spinCard();}});
+// Card spins continuously slow; touch stops it and flips (front stays front); touch again resumes spinning
+const flip=document.getElementById('flipCard');
+flip.classList.add('spinning');
+function toggleCardSpin(){
+  if(flip.classList.contains('spinning')){
+    flip.classList.remove('spinning');
+    flip.classList.add('flipped');
+  }else{
+    flip.classList.remove('flipped');
+    flip.classList.add('spinning');
+  }
+}
+flip.addEventListener('click',toggleCardSpin);
+flip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCardSpin();}});
