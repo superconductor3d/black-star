@@ -9,7 +9,7 @@ const gallery=[
 ['deep_03_superconducting','Superconducting sphere'],['deep_04_coil_macro','Rodin PCB coil macro'],
 ['deep_05_solar_sphere_angle1','Solar sphere'],['deep_06_solar_sphere_angle2','Solar sphere angle'],
 ['deep_07_pancake_sphere_angle1','Pancake-coil sphere'],['deep_08_pancake_sphere_angle2','Pancake-coil sphere angle'],
-['deep_09_thermoelectric_spiked_sphere','Thermoelectric spiked sphere'],['deep_10_thermoelectric_spiked_closeup','Thermoelectric close-up'],
+['deep_09_thermoelectric_module_sphere','Thermoelectric module sphere'],['deep_10_thermoelectric_module_closeup','Thermoelectric close-up'],
 ['deep_11_superconducting_sphere','Superconducting sphere'],['deep_12_superconducting_coolant_pipes','Coolant pipes'],
 ['deep_13_rodin_coil_angle1','Rodin PCB coil'],['deep_14_rodin_coil_macro_traces','Coil traces macro'],
 ['deep_15_sodium_battery_angle1','Sodium battery'],['deep_16_sodium_battery_cap_terminal','Battery cap and terminal'],
