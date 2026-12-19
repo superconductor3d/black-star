@@ -183,7 +183,7 @@ if(resetBtn) resetBtn.addEventListener('click',()=>{velX=0;velY=0;rotX=0;rotY=Ma
     catch(_){$('donorLink').select();document.execCommand&&document.execCommand('copy');$('donorMsg').textContent='Referral link ready to copy.';}
   };
   $('shareDonor').onclick=async()=>{
-    const data={title:'Black Dollar Card',text:'Support the Black Star Generator through my Black Dollar card:',url:referralLink()};
+    const data={title:'Black Dollar Card — Black Diamond Savings LLC and Superconductor 3D LLC',text:'Black Diamond Savings LLC and Superconductor 3D LLC — support Black Star through my Black Dollar card:',url:referralLink()};
     if(navigator.share){try{await navigator.share(data);}catch(_){}}
     else{$('copyDonor').click();}
   };
