@@ -3,7 +3,7 @@
 Standalone static site for GitHub Pages. No build step.
 
 Black Star Generator and one-stack sodium hybrid battery. Inventor: Jawanza Charles.
-Owned by Black Diamond Savings LLC and Superconductor 3D LLC. Peaceful civilian use only.
+Superconductor 3D LLC. Peaceful civilian use only.
 Contact: superconductor3dllc@gmail.com · Cash App $jawanzaycharles
 
 Status: designed and testable next, not yet demonstrated.
