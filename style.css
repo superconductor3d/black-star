@@ -162,3 +162,11 @@ footer img{width:90px;border-radius:12px}
 body::before{background:rgba(5,18,40,.38)}
 section{background:rgba(7,24,52,.68)}
 }
+
+/* Spec tables (Rodin / battery) */
+.spec-wrap{overflow-x:auto;margin:16px 0;-webkit-overflow-scrolling:touch}
+.spec-table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+.spec-table th,.spec-table td{border:1px solid rgba(255,255,255,.28);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:break-word}
+.spec-table th{background:rgba(255,255,255,.10);font-weight:700}
+.spec-table tr th:first-child{width:32%}
+@media(max-width:560px){.spec-table{font-size:15px}.spec-table th,.spec-table td{padding:8px}}
