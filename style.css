@@ -101,3 +101,13 @@ footer img{width:90px;border-radius:12px}
 .face .holdername{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.18em}
 .face .cashtag{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.08em}
 .face .qr-chip{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.18em}
+/* Slower spin, QR up, smaller Greek card words */
+.flip-inner{transition:transform 1.9s cubic-bezier(.35,.1,.2,1)}
+.face .qr-chip{margin-top:1.5%;width:clamp(38px,10vw,44px)}
+.face .cardname{font-size:clamp(14px,3.6vw,18px)}
+.face .cardsub{font-size:8px}
+.face .cardnum{font-size:clamp(11px,2.8vw,14px);margin-top:8px}
+.face .holderlabel{font-size:8px}
+.face .holdername{font-size:clamp(11px,2.8vw,14px)}
+.face .cashtag{font-size:11px}
+.face .qr-chip{font-size:7px}
