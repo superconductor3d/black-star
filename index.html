@@ -119,24 +119,26 @@
 </div></section>
 
 <section id="card" class="reveal"><h2>Black Dollar Card — Scan to Pay</h2>
-<div class="debit">
-<div class="sheen"></div>
-<div class="cardtop"><div><div class="cardname">BLACK DOLLAR</div><div class="cardsub">DEBIT</div></div>
-<div class="diamond"><svg width="54" height="44" viewBox="0 0 100 82"><polygon points="50,80 8,32 92,32" fill="#9fb4c8"/><polygon points="50,80 8,32 34,32" fill="#dfeaf4"/><polygon points="50,80 34,32 66,32" fill="#b9cddd"/><polygon points="50,80 66,32 92,32" fill="#7e97ad"/><polygon points="8,32 26,8 74,8 92,32" fill="#eef6fc"/><polygon points="26,8 38,32 8,32" fill="#c7d8e8"/><polygon points="74,8 62,32 92,32" fill="#a9bfd3"/><polygon points="38,32 50,8 62,32" fill="#ffffff"/></svg></div></div>
-<div class="chip"></div>
-<div class="cardnum">••••&nbsp; ••••&nbsp; ••••&nbsp; ★</div>
-<div class="cardbottom">
-<div><div class="holderlabel">CARD HOLDER</div><div>JAWANZA CHARLES</div>
-<div class="cashtag">$jawanzaycharles · <span id="amt">$25</span></div></div>
-<div class="qrbox"><img id="qr" alt="Scan to pay QR code"><div>SCAN TO PAY</div></div>
-</div></div>
+<div class="debit-wrap">
+<img class="debit-img" src="assets/black-dollar-card-granite-smoke.webp" alt="Black Dollar debit card, black granite finish with blue smoke, realistic diamond logo, gold chip, Jawanza Charles, $jawanzaycharles">
+<video id="diamondVideo" class="diamond-video" src="assets/spinning-diamond.mp4" autoplay muted loop playsinline aria-label="Spinning diamond logo"></video>
+<div id="diamondFallback" class="diamond diamond-overlay" aria-hidden="true"><svg width="54" height="44" viewBox="0 0 100 82"><polygon points="50,80 8,32 92,32" fill="#9fb4c8"/><polygon points="50,80 8,32 34,32" fill="#dfeaf4"/><polygon points="50,80 34,32 66,32" fill="#b9cddd"/><polygon points="50,80 66,32 92,32" fill="#7e97ad"/><polygon points="8,32 26,8 74,8 92,32" fill="#eef6fc"/><polygon points="26,8 38,32 8,32" fill="#c7d8e8"/><polygon points="74,8 62,32 92,32" fill="#a9bfd3"/><polygon points="38,32 50,8 62,32" fill="#ffffff"/></svg></div>
+<div class="qrbox qr-overlay"><img id="qr" alt="Live scan to pay QR code"><div>SCAN TO PAY · <span id="amt">$25</span></div></div>
+</div>
 <div class="btns" id="amtBtns">
 <button class="btn" data-a="5">$5</button><button class="btn" data-a="10">$10</button>
 <button class="btn" data-a="25">$25</button><button class="btn" data-a="50">$50</button>
 <button class="btn" data-a="100">$100</button></div>
 <input id="custom" type="number" min="1" placeholder="Custom amount" aria-label="Custom amount">
-<a id="pay" class="btn big" href="https://cash.app/$jawanzaycharles/25" target="_blank" rel="noopener">Pay / Donate with Cash App</a>
-<p class="note">QR changes with the amount. Scan opens Cash App to $jawanzaycharles. Not a bank-issued card; payment settles in Cash App.</p>
+<div class="pay-grid">
+<a id="pay" class="btn big pay-live" href="https://cash.app/$jawanzaycharles/25" target="_blank" rel="noopener">Cash App — Pay / Donate</a>
+<button class="btn big" disabled title="GoFundMe fundraiser link pending account setup">GoFundMe — link pending</button>
+<button class="btn" disabled title="PayPal handle not connected yet">PayPal — connect</button>
+<button class="btn" disabled title="Venmo handle not connected yet">Venmo — connect</button>
+<button class="btn" disabled title="Apple Pay settles through GoFundMe or a payment provider once connected">Apple Pay — via provider</button>
+<button class="btn" disabled title="Google Pay settles through GoFundMe or a payment provider once connected">Google Pay — via provider</button>
+</div>
+<p class="note">Live now: Cash App. The QR in the corner is live and changes with the amount; scan opens Cash App to $jawanzaycharles. Card, Apple Pay, and Google Pay settle through GoFundMe or a payment provider once connected — no fake checkout. PayPal and Venmo go live when handles are connected. Not a bank-issued card; payment settles in the payment app/provider.</p>
 </section>
 
 <section id="contact" class="reveal"><h2>Contact</h2>
