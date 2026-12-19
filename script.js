@@ -59,8 +59,3 @@ document.getElementById('sendBtn').onclick=()=>{
     '&body='+encodeURIComponent('Name: '+n+'\nEmail: '+e+'\n\n'+m);
 };
 
-// Spinning diamond video slot: assets/spinning-diamond.mp4 swaps in when generated; SVG diamond spins until then
-(function(){const v=document.getElementById('diamondVideo'),f=document.getElementById('diamondFallback');
-if(!v)return;v.style.display='none';
-v.addEventListener('canplay',()=>{v.style.display='block';if(f)f.style.display='none';});
-v.addEventListener('error',()=>{v.style.display='none';if(f)f.style.display='block';},true);})();
