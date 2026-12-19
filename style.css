@@ -121,3 +121,11 @@ footer img{width:90px;border-radius:12px}
 .face .cardname{font-size:clamp(11px,2.8vw,14px);letter-spacing:.18em}
 .face .cardsub{font-size:7px;letter-spacing:.45em}
 .face .diamond-video{width:clamp(40px,10%,56px);mix-blend-mode:screen;background:transparent;border:0;box-shadow:none;object-fit:contain}
+/* Straightened card; smaller diamond; even smaller BLACK DOLLAR DEBIT */
+.flip-wrap{transform:rotate(0deg)}
+.face{transform:rotate(0deg)}
+.face.back{transform:rotateY(180deg) rotate(0deg)}
+.face .cardtop{align-items:flex-start}
+.face .cardname{font-size:clamp(9px,2.2vw,11px);letter-spacing:.16em;line-height:1.25}
+.face .cardsub{font-size:6px;letter-spacing:.4em;margin-top:2px}
+.face .diamond-video{width:clamp(30px,8%,40px)}
