@@ -129,3 +129,10 @@ footer img{width:90px;border-radius:12px}
 .face .cardname{font-size:clamp(9px,2.2vw,11px);letter-spacing:.16em;line-height:1.25}
 .face .cardsub{font-size:6px;letter-spacing:.4em;margin-top:2px}
 .face .diamond-video{width:clamp(30px,8%,40px)}
+
+/* Manual finger spin: drag rotates, tap stops/flips or resumes */
+.flip-wrap{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;animation:none!important}
+.flip-wrap:active{cursor:grabbing}
+.flip-wrap .flip-inner{transition:none!important;will-change:transform}
+.flip-wrap img,.flip-wrap video{pointer-events:none;-webkit-user-drag:none}
+@media (prefers-reduced-motion:reduce){.flip-wrap{animation:none!important}}
