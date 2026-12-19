@@ -60,13 +60,14 @@ document.getElementById('sendBtn').onclick=()=>{
 };
 
 
-// Card: continuous slow spin, manual finger drag spin with momentum/snap,
-// tap stops + flips (front stays front), tap again resumes spinning.
+// Card: continuous slow spin. Flick/swipe the whole card to free-spin it
+// with momentum (not drag it around); it gradually slows and snaps front
+// readable. Slow hold-drag follows the finger. Tap stops + flips.
 const flip=document.getElementById('flipCard');
 const flipInner=document.getElementById('flipInner');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let angle=0, spinning=!reduced, dragging=false, momentum=0, snapAnim=null;
-let startX=0, startAngle=0, lastX=0, lastT=0, vel=0, moved=false, wasSpinning=false, suppressClick=false;
+let startX=0, startAngle=0, lastX=0, lastT=0, vel=0, moved=false, wasSpinning=false, suppressClick=false, samples=[];
 function render(){ flipInner.style.transform='rotateY('+angle+'deg)'; }
 function snapTo(target,dur){
   cancelAnimationFrame(snapAnim);
@@ -84,8 +85,8 @@ function loop(t){
   const dt=Math.min(50,t-prevT); prevT=t;
   if(spinning && !dragging){ angle+=40*dt/1000; render(); }
   else if(momentum && !dragging){
-    angle+=momentum*dt; momentum*=Math.pow(0.94,dt/16.7); render();
-    if(Math.abs(momentum)<0.02){ momentum=0; snapTo(nearestFace(angle),550); }
+    angle+=momentum*dt; momentum*=Math.pow(0.965,dt/16.7); render();
+    if(Math.abs(momentum)<0.015){ momentum=0; snapTo(nearestFace(angle),550); }
   }
   requestAnimationFrame(loop);
 }
@@ -98,16 +99,20 @@ flip.addEventListener('pointerdown',e=>{
   dragging=true; moved=false; vel=0; momentum=0; wasSpinning=spinning;
   cancelAnimationFrame(snapAnim);
   startX=lastX=e.clientX; startAngle=angle; lastT=performance.now();
+  samples=[{x:e.clientX,t:lastT}];
   try{ flip.setPointerCapture(e.pointerId); }catch(_){}
 });
 flip.addEventListener('pointermove',e=>{
   if(!dragging) return;
   const dx=e.clientX-startX, now=performance.now();
-  if(Math.abs(dx)>6) moved=true;
+  if(Math.abs(dx)>4) moved=true;
   if(moved){
-    angle=startAngle+dx*0.6; render();
-    const dt=Math.max(1,now-lastT);
-    vel=vel*0.7+(((e.clientX-lastX)*0.6)/dt)*0.3; // deg per ms
+    // While held, card follows finger; the flick speed is what matters.
+    angle=startAngle+dx*0.55; render();
+    samples.push({x:e.clientX,t:now});
+    samples=samples.filter(p=>now-p.t<=120);
+    const first=samples[0], span=Math.max(1,now-first.t);
+    vel=((e.clientX-first.x)/span)*1.15; // deg per ms, flick-boosted
   }
   lastX=e.clientX; lastT=now;
 });
@@ -116,7 +121,11 @@ function endDrag(e){
   if(moved){
     suppressClick=true;
     spinning=false;
-    momentum=Math.max(-1.2,Math.min(1.2,vel));
+    // A quick flick free-spins the whole card: even a short swipe gets
+    // real momentum, a hard flick spins several turns before easing out.
+    const flick=Math.abs(vel)>0.12;
+    momentum=Math.max(-2.4,Math.min(2.4,vel));
+    if(flick && Math.abs(momentum)<0.55) momentum=0.55*Math.sign(vel);
     if(Math.abs(momentum)<0.05){ momentum=0; snapTo(nearestFace(angle),550); }
   }else{
     suppressClick=true;
