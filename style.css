@@ -238,3 +238,9 @@ footer{padding-bottom:70px}
 /* Back-to-top: transparent arrow */
 #topBtn{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:transparent;border:1px solid rgba(255,255,255,.35);color:rgba(255,255,255,.75);font-size:20px;opacity:.7;backdrop-filter:none}
 #topBtn{width:34px;height:34px;min-height:34px;font-size:16px;right:10px;bottom:max(10px,env(safe-area-inset-bottom))}
+
+/* Sticky header follows scroll; menu reachable anywhere */
+html{overflow-x:clip}
+body{overflow-x:visible}
+header{position:sticky;top:0;z-index:90}
+#homeBtn{display:none}
