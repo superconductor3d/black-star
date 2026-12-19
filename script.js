@@ -41,10 +41,10 @@ document.getElementById('legalBtns').innerHTML=legal.map(([f,t])=>
 // Black Dollar card QR generator
 function setAmt(a){
   a=Math.max(1,Math.round(+a||25));
-  document.getElementById('amt').textContent='$'+a;
+  document.querySelectorAll('.amt').forEach(e=>e.textContent='$'+a);
   const u='https://cash.app/$jawanzaycharles/'+a;
   document.getElementById('pay').href=u;
-  document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data='+encodeURIComponent(u);
+  document.querySelectorAll('.qrimg').forEach(e=>e.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data='+encodeURIComponent(u));
 }
 document.querySelectorAll('#amtBtns button').forEach(b=>b.onclick=()=>setAmt(b.dataset.a));
 document.getElementById('custom').oninput=e=>setAmt(e.target.value);
@@ -59,3 +59,8 @@ document.getElementById('sendBtn').onclick=()=>{
     '&body='+encodeURIComponent('Name: '+n+'\nEmail: '+e+'\n\n'+m);
 };
 
+
+// Flip card: front stays front on the back face
+const flip=document.getElementById('flipCard');
+flip.addEventListener('click',()=>flip.classList.toggle('flipped'));
+flip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip.classList.toggle('flipped');}});
