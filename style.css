@@ -117,3 +117,7 @@ footer img{width:90px;border-radius:12px}
 .flip-wrap:not(.spinning){animation:none}
 .flip-inner{transition:transform 1.4s cubic-bezier(.35,.1,.2,1)}
 @media (prefers-reduced-motion:reduce){.flip-wrap.spinning{animation:none}.flip-inner{transition:none}}
+/* Smaller top-left name; generated spinning diamond video logo */
+.face .cardname{font-size:clamp(11px,2.8vw,14px);letter-spacing:.18em}
+.face .cardsub{font-size:7px;letter-spacing:.45em}
+.face .diamond-video{width:clamp(40px,10%,56px);mix-blend-mode:screen;background:transparent;border:0;box-shadow:none;object-fit:contain}
