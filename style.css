@@ -121,7 +121,7 @@ footer img{width:90px;border-radius:12px}
 .face .cardname{font-size:clamp(11px,2.8vw,14px);letter-spacing:.18em}
 .face .cardsub{font-size:7px;letter-spacing:.45em}
 .face .diamond-video{width:clamp(40px,10%,56px);mix-blend-mode:screen;background:transparent;border:0;box-shadow:none;object-fit:contain}
-/* Straightened card; smaller diamond; even smaller BLACK DOLLAR DEBIT */
+/* Straightened card; smaller diamond; even smaller card name */
 .flip-wrap{transform:rotate(0deg)}
 .face{transform:rotate(0deg)}
 .face.back{transform:rotateY(180deg) rotate(0deg)}
@@ -140,7 +140,6 @@ footer img{width:90px;border-radius:12px}
 /* Movable card: drag position, flick spin, tap flip, reset center */
 .flip-wrap{touch-action:none;transform:translate(var(--tx,0px),var(--ty,0px));will-change:transform}
 .flip-wrap.resetting{transition:transform .45s cubic-bezier(.35,.1,.2,1)}
-#card{overflow:visible}
 
 
 /* Stable Cash App-style card: centered, corner-drag 3D tilt, spring back */
@@ -148,14 +147,11 @@ footer img{width:90px;border-radius:12px}
 .flip-wrap:active{cursor:grabbing}
 .flip-wrap .flip-inner{transition:none!important;transform-origin:center center}
 .face::after{background:radial-gradient(60% 80% at var(--mx,50%) var(--my,50%),rgba(170,225,255,.22),transparent 62%),linear-gradient(115deg,transparent 30%,rgba(160,220,255,.10) 48%,transparent 62%)}
-#card{overflow:hidden}
 .intro-video{width:100%;aspect-ratio:16/9;border-radius:16px;display:block;background:#000;border:1px solid rgba(255,255,255,.35)}
 
 /* Donor profile: same card design, static personal card */
 .donor-face{position:relative;inset:auto;width:min(560px,100%);aspect-ratio:1.586;margin:22px auto}
-#donor .plate .btns{margin-bottom:0}
 #demoLedger{padding-left:20px}
-@media(max-width:560px){#donor .btn{width:100%;text-align:center}}
 
 /* Mobile: blueprint background more visible, text stays readable */
 @media(max-width:699px){
@@ -194,8 +190,8 @@ ul{padding-left:20px}
 .btns::-webkit-scrollbar{display:none}
 .btns .btn{flex:0 0 auto;scroll-snap-align:start;padding:12px 18px;font-size:15px;min-height:48px;display:inline-flex;align-items:center}
 .btn.big{width:100%;justify-content:center;text-align:center;font-size:17px;padding:15px 18px}
-#support .btns,#card .btns{flex-wrap:wrap;overflow:visible}
-#support .btns .btn,#card .btns .btn{flex:1 1 100%}
+#support .btns{flex-wrap:wrap;overflow:visible}
+#support .btns .btn{flex:1 1 100%}
 .plate{padding:14px}
 .plate strong{font-size:24px}
 .grid{gap:12px}
